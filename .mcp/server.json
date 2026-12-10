@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.tanbopiao/xiangxu",
+  "description": "Turn any OpenAPI 3.x spec into an MCP server: every operation becomes a tool, calls forwarded as real HTTP. Pure stdlib, single file, zero dependencies.",
+  "title": "xiangxu 象胥",
+  "version": "0.1.0",
+  "websiteUrl": "https://github.com/tanbopiao/xiangxu",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "xiangxu",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/tanbopiao/xiangxu",
+    "source": "github"
+  }
+}

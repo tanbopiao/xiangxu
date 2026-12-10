@@ -1,0 +1,96 @@
+Metadata-Version: 2.4
+Name: xiangxu
+Version: 0.1.0
+Summary: xiangxu 象胥 — turn any OpenAPI 3.x spec into an MCP server; tools/call forwarded as real HTTP calls. Pure stdlib, single file, zero dependencies.
+Author: tanbopiao
+License: MIT
+Project-URL: Homepage, https://github.com/tanbopiao/xiangxu
+Project-URL: Repository, https://github.com/tanbopiao/xiangxu
+Project-URL: Bug Tracker, https://github.com/tanbopiao/xiangxu/issues
+Keywords: mcp,mcp-server,agent,cli,stdlib,single-file
+Classifier: Development Status :: 4 - Beta
+Classifier: Environment :: Console
+Classifier: Intended Audience :: Developers
+Classifier: Operating System :: OS Independent
+Classifier: Programming Language :: Python :: 3
+Classifier: Topic :: Software Development :: Libraries :: Python Modules
+Requires-Python: >=3.8
+Description-Content-Type: text/markdown
+License-File: LICENSE
+Dynamic: license-file
+
+# 象胥 xiangxu —— OpenAPI 服务一键转 MCP server
+
+> 铭文：**谕言语，协辞礼**。出自《周礼·秋官》：象胥掌传王言而谕说焉，即古代传译使节。
+> 象胥把王命译给四方，本算子把任意 OpenAPI 服务译成 MCP 工具，让智能体听得懂、调得动。
+
+一个纯标准库、单文件、零第三方依赖的 MCP server：给它一份 OpenAPI 3.x 规格文件（或 URL），
+它就把每个 operation 变成一个 MCP 工具，智能体通过 `tools/list` 发现、`tools/call` 调用，
+调用被转发为对目标服务的真实 HTTP 请求。
+
+## 功能
+
+- **OpenAPI → MCP 工具**：遍历 `paths`，按 HTTP 方法生成工具名前缀（get/create/update/patch/delete），便于智能体区分读写操作；
+- **Schema 转换**：OpenAPI schema 就地展开一层 `$ref`，转成 MCP `inputSchema`；
+- **参数处理**：路径参数逐段 `quote` 编码、查询参数 `urlencode`、header 参数透传、JSON body 走 `application/json`；
+- **MCP stdio 协议**：JSON-RPC 2.0，`initialize` → `tools/list` → `tools/call`。
+
+## 用法
+
+```bash
+# 从本地规格文件启动
+python3 xiangxu.py --spec openapi.json --base-url http://127.0.0.1:8000
+
+# 或从 URL 拉取规格（如 FastAPI 自带的 /openapi.json）
+python3 xiangxu.py --spec-url http://127.0.0.1:8000/openapi.json --base-url http://127.0.0.1:8000
+```
+
+### MCP 客户端配置示例
+
+```json
+{
+  "mcpServers": {
+    "xiangxu": {
+      "command": "python3",
+      "args": [
+        "/path/to/xiangxu.py",
+        "--spec-url", "http://127.0.0.1:8000/openapi.json",
+        "--base-url", "http://127.0.0.1:8000"
+      ]
+    }
+  }
+}
+```
+
+## 与上游的取舍
+
+上游 [tadata-org/fastapi_mcp](https://github.com/tadata-org/fastapi_mcp)（MIT）依赖
+fastapi + httpx + pydantic，面向 FastAPI 应用对象。本算子的取舍：
+
+| 维度 | 上游 | 本算子 |
+| --- | --- | --- |
+| 输入 | FastAPI 应用对象 | 任何 OpenAPI 3.x 规格（文件或 URL） |
+| 依赖 | fastapi、httpx、pydantic | 零依赖，纯标准库 |
+| 传输 | stdio + SSE | 仅 stdio |
+| 其他 | OAuth 代理、动态注册、模型重推导 | 砍掉；保留核心：规格 → 工具定义 → HTTP 转发 |
+
+修复上游 issue [#354](https://github.com/tadata-org/fastapi_mcp/issues/354)：
+路径参数一律 `quote` 编码后再拼接，避免特殊字符破坏 URL。
+
+## 边界（如实声明）
+
+- 只支持 OpenAPI 3.x JSON 规格；YAML 规格请先转 JSON；
+- 无 `operationId` 的非 GET/POST operation 会被跳过，避免工具重名；
+- 不处理鉴权：需要认证的服务请自行在 header 参数中传入凭据，或在前置网关完成；
+- 未实现 SSE / OAuth 代理 / 动态注册。
+
+## 致谢与理念
+
+- 上游项目：[tadata-org/fastapi_mcp](https://github.com/tadata-org/fastapi_mcp)（MIT License），感谢其开源探索；
+- 本算子为**独立重写、无代码血缘**：未复制上游任何代码，仅借鉴其公开文档中的功能语义与已知问题；
+- 复刻哲学：轻量化——单文件、零依赖、纯标准库，把一个功能做对、做小、可审计；
+- 铭文出处：《周礼·秋官》。
+
+## License
+
+MIT © tanbopiao
