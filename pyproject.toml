@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "xiangxu"
-version = "0.1.0"
+version = "0.1.1"
 description = "xiangxu 象胥 — turn any OpenAPI 3.x spec into an MCP server; tools/call forwarded as real HTTP calls. Pure stdlib, single file, zero dependencies."
 readme = "README.md"
 requires-python = ">=3.8"
