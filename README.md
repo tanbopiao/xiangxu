@@ -1,3 +1,5 @@
+<!-- mcp-name: io.github.tanbopiao/xiangxu -->
+
 # 象胥 xiangxu —— OpenAPI 服务一键转 MCP server
 
 > 铭文：**谕言语，协辞礼**。出自《周礼·秋官》：象胥掌传王言而谕说焉，即古代传译使节。
