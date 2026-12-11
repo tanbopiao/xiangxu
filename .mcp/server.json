@@ -3,13 +3,13 @@
   "name": "io.github.tanbopiao/xiangxu",
   "description": "Turn any OpenAPI 3.x spec into an MCP server; calls forwarded as real HTTP. Pure stdlib, zero deps.",
   "title": "xiangxu 象胥",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "websiteUrl": "https://github.com/tanbopiao/xiangxu",
   "packages": [
     {
       "registryType": "pypi",
       "identifier": "xiangxu",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "transport": {
         "type": "stdio"
       }
