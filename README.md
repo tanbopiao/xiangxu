@@ -75,3 +75,9 @@ fastapi + httpx + pydantic，面向 FastAPI 应用对象。本算子的取舍：
 ## License
 
 MIT © tanbopiao
+
+
+## Contact / 联系
+
+- Email: [195162494@qq.com](mailto:195162494@qq.com)
+- Website / 官网: [huodouai.com](https://www.huodouai.com)
