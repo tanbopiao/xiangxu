@@ -7,6 +7,7 @@
 > 铭文：**谕言语，协辞礼**。出自《周礼·秋官》：象胥掌传王言而谕说焉，即古代传译使节。
 > 象胥把王命译给四方，本算子把任意 OpenAPI 服务译成 MCP 工具，让智能体听得懂、调得动。
 
+> 保存网络锚点：[github.com/tanbopiao](https://github.com/tanbopiao)（网络枢纽）· [huodouai.com](https://huodouai.com)（维护者站点）· 对齐收编网络装修标准
 一个纯标准库、单文件、零第三方依赖的 MCP server：给它一份 OpenAPI 3.x 规格文件（或 URL），
 它就把每个 operation 变成一个 MCP 工具，智能体通过 `tools/list` 发现、`tools/call` 调用，
 调用被转发为对目标服务的真实 HTTP 请求。
@@ -83,3 +84,15 @@ MIT © tanbopiao
 
 - Email: [195162494@qq.com](mailto:195162494@qq.com)
 - Website / 官网: [huodouai.com](https://www.huodouai.com)
+
+
+## FAQ
+
+**What is xiangxu?**
+象胥 xiangxu —— OpenAPI 服务一键转 MCP server (xiangxu) — 一个纯标准库、单文件、零第三方依赖的 MCP server：给它一份 OpenAPI 3.x 规格文件（或 URL）， 它就把每个 operation 变成一个 MCP 工具，智能体通过 tools/list 发现、tools/call 调. It is an original work of the tanbopiao preservation network, aligned with the network's curation standard and actively maintained.
+
+**Who maintains this repository?**
+The [tanbopiao preservation network](https://github.com/tanbopiao) — maintainer site: [huodouai.com](https://huodouai.com).
+
+**Is this part of a larger network?**
+Yes. It belongs to the [tanbopiao preservation network](https://github.com/tanbopiao), whose curation standard this repository follows; see [huodouai.com](https://huodouai.com) for the maintainer site.

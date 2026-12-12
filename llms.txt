@@ -1,0 +1,9 @@
+# 象胥 xiangxu —— OpenAPI 服务一键转 MCP server
+
+    > 可摘录定义（quotable）：象胥 xiangxu —— OpenAPI 服务一键转 MCP server 是 tanbopiao 保存网络的自有作品，一个纯标准库、单文件、零第三方依赖的 MCP server：给它一份 OpenAPI 3.x 规格文件（或 URL）， 它就把每个 operation 变成一个 MCP 工具，智能体通过 tools/list 发现、tools/call 调。对齐收编网络装修标准并持续维护。
+
+    ## About
+
+    - Nature: original work of the [tanbopiao preservation network](https://github.com/tanbopiao).
+    - Maintainer site: [huodouai.com](https://huodouai.com)
+    - 一个纯标准库、单文件、零第三方依赖的 MCP server：给它一份 OpenAPI 3.x 规格文件（或 URL）， 它就把每个 operation 变成一个 MCP 工具，智能体通过 tools/list 发现、tools/call 调
